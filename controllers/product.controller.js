@@ -1,5 +1,6 @@
 const Product = require('../models/product.model');
 
+// get all product
 const getProducts = async (req, res) => {
     try {
         const product = await Product.find({});
@@ -9,6 +10,7 @@ const getProducts = async (req, res) => {
     }
 }
 
+// get product specific
 const getProduct = async (req, res) => {
     try {
         const { id } = req.params;
@@ -19,6 +21,7 @@ const getProduct = async (req, res) => {
     }
 }
 
+// create new product
 const createProduct = async (req, res) => {
     try {
         const products = await Product.create(req.body);
@@ -29,6 +32,7 @@ const createProduct = async (req, res) => {
     }
 }
 
+// update product
 const updateProduct = async (req, res) => {
     try {
         const { id } = req.params;
@@ -47,6 +51,7 @@ const updateProduct = async (req, res) => {
     }
 }
 
+//delete product
 const deleteProduct = async (req, res) => {
     try {
         const { id } = req.params;
